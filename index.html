@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FC Santos Mobile 27</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0d1424;
+    --card: #121c33;
+    --border: #1e2d4d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --gold-light: #fde68a;
+    --emerald: #10b981;
+    --ucl-navy: #071330;
+    --ucl-blue: #14367d;
+    --ucl-accent: #3b82f6;
+    --ucl-white: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+  /* Top Canvas Header Card */
+  .top-launch-wrap { background: #ffffff; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+  .top-launch-card {
+    max-width: 960px; margin: 0 auto; background: #f1f3f4; border-radius: 20px;
+    padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .launch-left { display: flex; align-items: center; gap: 12px; }
+  .launch-icon {
+    width: 24px; height: 24px; border: 2px solid #1f1f1f; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1f1f1f;
+  }
+  .launch-title { font-size: 16px; font-weight: 600; color: #1f1f1f; }
+  .launch-date { font-size: 12px; color: #5f6368; }
+  .launch-btn {
+    background: #a8c7fa; color: #062e6f; border: none; border-radius: 999px;
+    padding: 7px 18px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 12px; }
+
+  /* HUD Header */
+  .hud-box {
+    background: linear-gradient(145deg, #0f172a, #131f38);
+    border: 1px solid var(--border); border-radius: 18px; padding: 12px; margin-bottom: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  }
+  .hud-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .hud-row:last-child { margin-bottom: 0; }
+  .pill {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,0.1);
+    background: #17233c; color: #fff; cursor: pointer;
+  }
+  .pill-orange { background: linear-gradient(90deg, #ea580c, #f97316); border: none; }
+  .pill-grl { background: linear-gradient(90deg, #b45309, #f59e0b); color: #111827; font-weight: 900; border: none; }
+  .pill-live { background: #064e3b; border-color: #10b981; color: #6ee7b7; }
+  .pill-music { background: #312e81; border-color: #6366f1; }
+  .pill-save { background: #0369a1; border-color: #38bdf8; }
+  .pill-vip { background: linear-gradient(90deg, #831843, #db2777); border-color: #f472b6; }
+  .stat-chip {
+    background: #0b1220; border: 1px solid #1e293b; border-radius: 999px;
+    padding: 5px 11px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* Navigation Tabs */
+  .nav-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0; padding: 9px 15px; border-radius: 999px; border: 1px solid #263554;
+    background: #111a2e; color: #cbd5e1; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s;
+  }
+  .nav-btn.active { background: #10b981; color: #052e16; border-color: #34d399; }
+  .nav-btn.ucl-tab {
+    background: linear-gradient(135deg, #091d4a, #1d4ed8);
+    color: #ffffff; border: 1.5px solid #93c5fd;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+  }
+  .nav-btn.ucl-tab.active {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    border-color: #ffffff;
+  }
+
+  /* Panels */
+  .section { display: none; }
+  .section.active { display: block; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px;
+  }
+  .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .panel-title { font-size: 16px; font-weight: 800; }
+  .sub-text { font-size: 12px; color: var(--muted); }
+
+  .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .btn {
+    padding: 8px 14px; border-radius: 10px; border: none; font-size: 12px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.12s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #111827; }
+  .btn-emerald { background: linear-gradient(90deg, #10b981, #34d399); color: #042f2e; }
+  .btn-blue { background: linear-gradient(90deg, #2563eb, #3b82f6); color: #fff; }
+  .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+  .btn-disabled { background: #1e293b; color: #64748b; border: 1px solid #334155; cursor: not-allowed; opacity: 0.75; }
+
+  /* Player Grid & Cards */
+  .grid-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+  }
+  .p-card {
+    border-radius: 16px; padding: 10px; position: relative; display: flex; flex-direction: column;
+    justify-content: space-between; min-height: 205px; border: 2px solid #334155;
+    background: linear-gradient(160deg, #172554, #0f172a); text-align: center;
+  }
+  .p-card.prime {
+    background: linear-gradient(160deg, #fef08a 0%, #eab308 45%, #a16207 100%);
+    border-color: #fef9c3; color: #1c1917;
+  }
+  .p-card.icon {
+    background: linear-gradient(160deg, #065f46 0%, #047857 50%, #022c22 100%);
+    border-color: #6ee7b7; color: #ffffff;
+  }
+  .p-card.base127 {
+    background: linear-gradient(160deg, #831843 0%, #4c0519 100%);
+    border-color: #f472b6; color: #ffffff;
+  }
+  /* UCL Navy + White Line Cards */
+  .p-card.ucl-card {
+    background: radial-gradient(circle at top, #173a8a 0%, #071330 65%, #030919 100%);
+    border: 2px solid #ffffff;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22), 0 8px 18px rgba(7, 19, 48, 0.8);
+    color: #ffffff;
+  }
+  .p-card.ucl-card::before {
+    content: ""; position: absolute; inset: 5px; border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 11px; pointer-events: none;
+  }
+  .p-top { display: flex; justify-content: space-between; align-items: center; font-weight: 900; }
+  .p-ovr { font-size: 20px; line-height: 1; }
+  .p-pos {
+    background: #0f172a; color: #fff; font-size: 10px; padding: 3px 7px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .ucl-card .p-pos { background: #ffffff; color: #071330; font-weight: 900; }
+  .p-emblem {
+    width: 44px; height: 44px; border-radius: 50%; margin: 8px auto;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    background: rgba(15, 23, 42, 0.85); border: 2px solid rgba(255,255,255,0.5); color: #fbbf24;
+  }
+  .ucl-card .p-emblem {
+    background: #071330; border: 2px solid #ffffff; color: #ffffff;
+    box-shadow: 0 0 12px rgba(255,255,255,0.35);
+  }
+  .p-name { font-size: 13px; font-weight: 900; line-height: 1.2; }
+  .p-meta { font-size: 10px; opacity: 0.88; margin-top: 2px; }
+  .p-rank {
+    margin: 6px 0; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800;
+    background: rgba(0,0,0,0.35); display: inline-block;
+  }
+  .prime .p-rank { background: rgba(255,255,255,0.55); color: #1c1917; }
+  .ucl-card .p-rank { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.5); color: #fff; }
+  .p-btn {
+    width: 100%; padding: 6px; border-radius: 8px; border: none; font-size: 11px; font-weight: 800;
+    background: #0f172a; color: #fff; cursor: pointer; position: relative; z-index: 2;
+  }
+  .ucl-card .p-btn { background: #ffffff; color: #071330; }
+
+  /* UCL EVENT THEME */
+  .ucl-shell {
+    background: radial-gradient(circle at top right, #163985 0%, #081534 55%, #040a1a 100%);
+    border: 2px solid #ffffff;
+    border-radius: 20px; padding: 16px; position: relative; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(7, 19, 48, 0.85);
+  }
+  .ucl-banner {
+    border: 2px solid #ffffff; border-radius: 16px; padding: 16px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(7,19,48,0.85));
+    position: relative; margin-bottom: 14px;
+  }
+  .ucl-banner::after {
+    content: ""; position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 11px; pointer-events: none;
+  }
+  .ucl-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .ucl-subbtn {
+    padding: 8px 14px; border-radius: 999px; border: 1.5px solid #ffffff;
+    background: rgba(7, 19, 48, 0.8); color: #ffffff; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .ucl-subbtn.active { background: #ffffff; color: #071330; }
+  .ucl-subbtn.champ-btn {
+    background: linear-gradient(135deg, #0b2259, #1e40af);
+    border: 2px solid #fde047; color: #fef08a;
+  }
+  .ucl-subbtn.champ-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #fde047);
+    color: #071330; border-color: #ffffff;
+  }
+
+  .ucl-box {
+    background: rgba(5, 14, 36, 0.86); border: 1.5px solid rgba(255,255,255,0.75);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .ucl-match-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px; border: 1px solid rgba(255,255,255,0.35); border-radius: 12px;
+    margin-bottom: 8px; background: rgba(255,255,255,0.05);
+  }
+
+  /* CAMPEONES SECTION (5 CARDS + LIVE COUNTDOWN) */
+  .champ-timer-box {
+    background: linear-gradient(135deg, #06122e, #102a6b);
+    border: 2px solid #ffffff; border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 16px;
+  }
+  .timer-digits {
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px;
+  }
+  .t-unit {
+    background: #040b1d; border: 1.5px solid #ffffff; border-radius: 12px;
+    padding: 8px 12px; min-width: 68px;
+  }
+  .t-num { font-size: 20px; font-weight: 900; color: #ffffff; display: block; }
+  .t-lbl { font-size: 10px; color: #93c5fd; text-transform: uppercase; font-weight: 700; }
+
+  .champ-grid-4 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 18px;
+  }
+  .champ-card-blue {
+    background: radial-gradient(circle at 50% 25%, #1d4ed8 0%, #091a42 62%, #030919 100%);
+    border: 2px solid #ffffff; border-radius: 18px; padding: 12px; min-height: 235px;
+    display: flex; flex-direction: column; justify-content: space-between; text-align: center;
+    position: relative; box-shadow: inset 0 0 18px rgba(59,130,246,0.45);
+  }
+  .champ-card-blue::before {
+    content: ""; position: absolute; inset: 5px; border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 13px; pointer-events: none;
+  }
+  .ucl-bg-trophy {
+    font-size: 46px; margin: 12px auto 6px; filter: drop-shadow(0 0 12px rgba(255,255,255,0.55));
+  }
+  .mystery-silhouette {
+    width: 64px; height: 64px; border-radius: 50%; margin: 6px auto;
+    border: 2px dashed rgba(255,255,255,0.7); background: rgba(4, 11, 29, 0.75);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #93c5fd;
+  }
+
+  /* 5th Bottom Special Card: Gold + Blue + 2 Champions */
+  .goat-wrapper {
+    max-width: 340px; margin: 0 auto; text-align: center;
+  }
+  .goat-caption {
+    font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px;
+    color: #fde047; background: rgba(7, 19, 48, 0.9); border: 1.5px solid #facc15;
+    padding: 7px 14px; border-radius: 999px; display: inline-block; margin-bottom: 10px;
+    box-shadow: 0 4px 15px rgba(250, 204, 21, 0.25);
+  }
+  .champ-card-goat {
+    background: linear-gradient(145deg, #fde047 0%, #eab308 32%, #1e40af 72%, #071330 100%);
+    border: 3px solid #fef08a; border-radius: 20px; padding: 14px; min-height: 265px;
+    display: flex; flex-direction: column; justify-content: space-between; text-align: center;
+    position: relative; box-shadow: 0 0 28px rgba(250, 204, 21, 0.45), inset 0 0 0 2px #ffffff;
+    color: #ffffff;
+  }
+  .dual-trophies {
+    display: flex; justify-content: center; align-items: center; gap: 14px;
+    font-size: 36px; margin: 8px 0; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.65));
+  }
+  .price-tag {
+    background: rgba(4, 11, 29, 0.88); border: 1px solid #fde047; color: #fde047;
+    font-size: 11px; font-weight: 900; padding: 5px 10px; border-radius: 999px; margin: 6px 0;
+  }
+
+  /* Penalty Mini-Game */
+  .goal-box {
+    background: linear-gradient(180deg, #06214d 0%, #064e3b 100%);
+    border: 2px solid #ffffff; border-radius: 14px; padding: 14px; text-align: center;
+  }
+  .goal-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 340px; margin: 12px auto;
+  }
+  .goal-target {
+    padding: 16px 8px; border-radius: 10px; border: 1.5px solid #ffffff;
+    background: rgba(7, 19, 48, 0.75); color: #fff; font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+  .goal-target:hover { background: #2563eb; }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85);
+    z-index: 50; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #0f172a; border: 1.5px solid #38bdf8; border-radius: 18px;
+    max-width: 480px; width: 100%; padding: 18px; max-height: 85vh; overflow-y: auto;
+  }
+  textarea.save-area {
+    width: 100%; height: 95px; background: #020617; color: #38bdf8; border: 1px solid #334155;
+    border-radius: 10px; padding: 8px; font-size: 11px; margin: 8px 0;
+  }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #ffffff; color: #071330; padding: 10px 18px; border-radius: 999px;
+    font-size: 12px; font-weight: 900; box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    z-index: 99; display: none;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Launch Bar -->
+  <div class="top-launch-wrap">
+    <div class="top-launch-card">
+      <div class="launch-left">
+        <div class="launch-icon">&lt;&gt;</div>
+        <div>
+          <div class="launch-title">FC Santos Mobile 27</div>
+          <div class="launch-date">25 nov, 10:28 p.m.</div>
+        </div>
+      </div>
+      <a class="launch-btn" href="#app">Abrir</a>
+    </div>
+  </div>
+
+  <div class="container" id="app">
+    <!-- HUD -->
+    <div class="hud-box">
+      <div class="hud-row">
+        <span class="pill pill-orange">🔥 Lanzamiento 30 Nov</span>
+        <span class="pill pill-grl" id="hud-grl">GRL EQUIPO: 134</span>
+        <span class="pill pill-live" id="hud-live">🟢 27 Jugadores</span>
+        <button class="pill pill-music" id="btn-music" onclick="toggleMusic()">🎵 Música: OFF</button>
+        <button class="pill pill-save" onclick="openSaveModal()">💾 GUARDAR / CARGAR</button>
+        <span class="pill">🎮 PS5</span>
+      </div>
+      <div class="hud-row">
+        <span class="stat-chip">⚡ <span id="val-fcp">10,395,000</span> FCP</span>
+        <span class="stat-chip">💎 <span id="val-gems">24,100</span> Joyas</span>
+        <span class="stat-chip">🎟️ <span id="val-tokens">102,200</span> Fichas</span>
+        <span class="stat-chip">🪙 <span id="val-gold">12,000</span> Doradas</span>
+        <span class="stat-chip">👑 <span id="val-crowns">5</span> Coronas</span>
+        <span class="stat-chip" style="border-color:#38bdf8;color:#7dd3fc;">⭐ <span id="val-ucl">1,250</span> Pts UCL</span>
+        <span class="pill pill-vip">🎟️ VIP ACTIVO</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-bar">
+      <button class="nav-btn ucl-tab active" onclick="switchTab('ucl', this)">★ Champions League</button>
+      <button class="nav-btn" onclick="switchTab('prime', this)">⚡ Prime 128</button>
+      <button class="nav-btn" onclick="switchTab('squad', this)">⚽ Mi Equipo</button>
+      <button class="nav-btn" onclick="switchTab('shop', this)">🛒 Tienda</button>
+      <button class="nav-btn" onclick="switchTab('vip', this)">👑 Pase VIP</button>
+    </div>
+
+    <!-- SECTION: CHAMPIONS LEAGUE -->
+    <div id="sec-ucl" class="section active">
+      <div class="ucl-shell">
+        <div class="ucl-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#93c5fd;">★ UEFA CHAMPIONS LEAGUE · EDICIÓN NOCTURNA</div>
+              <div style="font-size:20px;font-weight:900;color:#ffffff;margin-top:2px;">Noches Mágicas de Europa</div>
+              <div style="font-size:12px;color:#e2e8f0;margin-top:3px;">Juega partidos, tanda de penales, acertijos y ficha cartas UCL azul marino (116–127 GRL).</div>
+            </div>
+            <div style="background:#ffffff;color:#071330;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:900;">
+              🏆 EVENTO ACTIVO
+            </div>
+          </div>
+        </div>
+
+        <div class="ucl-subnav">
+          <button class="ucl-subbtn active" onclick="switchUclSub('matches', this)">⚽ Partidos UCL</button>
+          <button class="ucl-subbtn" onclick="switchUclSub('penalties', this)">🥅 Penales UCL</button>
+          <button class="ucl-subbtn" onclick="switchUclSub('riddles', this)">🧩 Acertijos</button>
+          <button class="ucl-subbtn" onclick="switchUclSub('players', this)">🃏 Jugadores 116–127</button>
+          <button class="ucl-subbtn champ-btn" onclick="switchUclSub('campeones', this)">🏆 Campeones</button>
+        </div>
+
+        <!-- Sub: Partidos UCL -->
+        <div id="ucl-sub-matches" class="ucl-subpanel">
+          <div class="ucl-box">
+            <div class="panel-title" style="margin-bottom:4px;">🏟️ Ruta de Partidos Europeos</div>
+            <div class="sub-text" style="color:#cbd5e1;margin-bottom:10px;">Gana encuentros de Champions para sumar Puntos UCL, FCP y Fichas.</div>
+            <div id="ucl-matches-list"></div>
+          </div>
+        </div>
+
+        <!-- Sub: Penales UCL -->
+        <div id="ucl-sub-penalties" class="ucl-subpanel" style="display:none;">
+          <div class="ucl-box">
+            <div class="panel-title" style="margin-bottom:4px;">🥅 Tanda de Penales UCL</div>
+            <div class="sub-text" style="color:#cbd5e1;margin-bottom:10px;">Elige una zona de la portería para disparar y ganar +250 Pts UCL y +15,000 FCP.</div>
+            <div class="goal-box">
+              <div id="pen-status" style="font-size:13px;font-weight:800;color:#fde047;">¡Apunta y dispara al arco europeo!</div>
+              <div class="goal-grid">
+                <button class="goal-target" onclick="shootPenalty('Escuadra Izq')">↖️ Escuadra Izq</button>
+                <button class="goal-target" onclick="shootPenalty('Centro Alto')">⬆️ Centro Alto</button>
+                <button class="goal-target" onclick="shootPenalty('Escuadra Der')">↗️ Escuadra Der</button>
+                <button class="goal-target" onclick="shootPenalty('Abajo Izq')">↙️ Abajo Izq</button>
+                <button class="goal-target" onclick="shootPenalty('Panenka')">🎯 Panenka</button>
+                <button class="goal-target" onclick="shootPenalty('Abajo Der')">↘️ Abajo Der</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: Acertijos -->
+        <div id="ucl-sub-riddles" class="ucl-subpanel" style="display:none;">
+          <div class="ucl-box">
+            <div class="panel-title" style="margin-bottom:4px;">🧩 Acertijos de la Champions League</div>
+            <div class="sub-text" style="color:#cbd5e1;margin-bottom:10px;">Resuelve cada enigma histórico de Europa para ganar +400 Pts UCL y +300 Joyas.</div>
+            <div id="ucl-riddles-list"></div>
+          </div>
+        </div>
+
+        <!-- Sub: Jugadores UCL 116-127 -->
+        <div id="ucl-sub-players" class="ucl-subpanel" style="display:none;">
+          <div class="ucl-box">
+            <div class="panel-title" style="margin-bottom:4px;">🃏 Jugadores Champions League (116 – 127 GRL)</div>
+            <div class="sub-text" style="color:#cbd5e1;margin-bottom:12px;">Cartas especiales con render azul marino y líneas blancas.</div>
+            <div class="grid-cards" id="ucl-players-grid"></div>
+          </div>
+        </div>
+
+        <!-- Sub: CAMPEONES (5 CARDS + REAL COUNTDOWN UNTIL JUNE 5, 2027) -->
+        <div id="ucl-sub-campeones" class="ucl-subpanel" style="display:none;">
+          <div class="champ-timer-box">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1px;color:#fde047;">⏳ TIEMPO RESTANTE PARA EL FIN DE LA CHAMPIONS LEAGUE</div>
+            <div class="timer-digits">
+              <div class="t-unit"><span class="t-num" id="cd-days">---</span><span class="t-lbl">Días</span></div>
+              <div class="t-unit"><span class="t-num" id="cd-hours">--</span><span class="t-lbl">Horas</span></div>
+              <div class="t-unit"><span class="t-num" id="cd-mins">--</span><span class="t-lbl">Min</span></div>
+              <div class="t-unit"><span class="t-num" id="cd-secs">--</span><span class="t-lbl">Seg</span></div>
+            </div>
+            <div id="cd-note" style="font-size:11px;color:#cbd5e1;">
+              Bloqueado hasta el final oficial de la Champions League (5 de junio de 2027). No se puede adelantar el tiempo.
+            </div>
+          </div>
+
+          <!-- 4 Top Blue Cards -->
+          <div class="champ-grid-4" id="champ-top4-grid"></div>
+
+          <!-- 5th Bottom Special Card: Gold + Blue + 2 Champions -->
+          <div class="goat-wrapper">
+            <div class="goat-caption">👑 El mejor jugador de la champions</div>
+            <div id="champ-goat-slot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: PRIME 128 -->
+    <div id="sec-prime" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">⚡ Leyendas Prime 128</div>
+            <div class="sub-text">Fíchalos para tu club y súbelos a R6 (134 GRL).</div>
+          </div>
+        </div>
+        <div class="grid-cards" id="prime-grid"></div>
+      </div>
+    </div>
+
+    <!-- SECTION: MI EQUIPO -->
+    <div id="sec-squad" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">⚽ Alineación Titular 4-3-3 (<span id="squad-grl-title">GRL 134</span>)</div>
+            <div class="sub-text">Cartas Prime 128 y Pelé/Ronaldinho/Neuer 128 llegan a 134 GRL en R6.</div>
+          </div>
+          <span style="font-size:11px;font-weight:800;color:#38bdf8;">SANTOS ARENA NOCTURNO</span>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-gold" onclick="upgradeAllR6()">⬆️ Subir 11 a R6</button>
+          <button class="btn btn-emerald" onclick="autoOptimize()">✨ Auto-Optimizar 11</button>
+        </div>
+        <div class="grid-cards" id="squad-grid"></div>
+      </div>
+    </div>
+
+    <!-- SECTION: TIENDA -->
+    <div id="sec-shop" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">🛒 Tienda de Sobres &amp; Recursos</div>
+            <div class="sub-text">Abre sobres especiales o reclama recompensas de entrenamiento.</div>
+          </div>
+        </div>
+        <div class="grid-cards">
+          <div class="p-card ucl-card">
+            <div class="p-top"><span class="p-ovr">UCL</span><span class="p-pos">SOBRE</span></div>
+            <div class="p-emblem">★</div>
+            <div>
+              <div class="p-name">Sobre Noche Europea</div>
+              <div class="p-meta">+800 Pts UCL y +5,000 Fichas</div>
+            </div>
+            <div class="p-rank">Costo: 1,500 Joyas</div>
+            <button class="p-btn" onclick="buyPack('ucl')">Abrir Sobre</button>
+          </div>
+          <div class="p-card prime">
+            <div class="p-top"><span class="p-ovr">128</span><span class="p-pos">ELITE</span></div>
+            <div class="p-emblem">👑</div>
+            <div>
+              <div class="p-name">Cofre Galáctico</div>
+              <div class="p-meta">+500,000 FCP y +2 Coronas</div>
+            </div>
+            <div class="p-rank">Costo: 2,500 Joyas</div>
+            <button class="p-btn" onclick="buyPack('galactico')">Abrir Cofre</button>
+          </div>
+          <div class="p-card icon">
+            <div class="p-top"><span class="p-ovr">FREE</span><span class="p-pos">DIARIO</span></div>
+            <div class="p-emblem">🎁</div>
+            <div>
+              <div class="p-name">Bono Santos 27</div>
+              <div class="p-meta">+100,000 FCP y +500 Joyas</div>
+            </div>
+            <div class="p-rank">Gratis</div>
+            <button class="p-btn" onclick="buyPack('free')">Reclamar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: PASE VIP -->
+    <div id="sec-vip" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">👑 Pase VIP Activo · Temporada 27</div>
+            <div class="sub-text">Beneficios exclusivos desbloqueados en tu cuenta.</div>
+          </div>
+        </div>
+        <div class="ucl-match-row">
+          <div>
+            <div style="font-weight:800;font-size:13px;">Recompensa Diaria VIP</div>
+            <div class="sub-text">+250,000 FCP, +1,000 Joyas y +500 Pts UCL</div>
+          </div>
+          <button class="btn btn-gold" onclick="claimVip()">Reclamar VIP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save / Load Modal -->
+  <div class="modal-backdrop" id="save-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-weight:900;font-size:16px;">💾 Guardar / Cargar Progreso</div>
+        <button class="btn btn-dark" onclick="closeSaveModal()">✕</button>
+      </div>
+      <div class="sub-text">Tu progreso se guarda automáticamente en el navegador, o puedes copiar/pegar tu código de respaldo:</div>
+      <textarea id="save-code-box" class="save-area" placeholder="Código de guardado..."></textarea>
+      <div class="action-row" style="margin-bottom:0;">
+        <button class="btn btn-emerald" onclick="exportSave()">Copiar Código</button>
+        <button class="btn btn-blue" onclick="importSave()">Cargar Código</button>
+        <button class="btn btn-dark" onclick="resetSave()">Reiniciar Base</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const UCL_FINAL_TIMESTAMP = new Date('2027-06-05T19:00:00Z').getTime();
+
+  const defaultState = {
+    fcp: 10395000,
+    gems: 24100,
+    tokens: 102200,
+    gold: 12000,
+    crowns: 5,
+    uclPts: 1250,
+    riddlesSolved: [],
+    ownedIds: ['neymar128','cr7128','messi128','ronaldinho128','zidane128','pele128','enzo127','nesta127','maldini128','hakimi127','neuer128'],
+    squad: [
+      { id: 'neymar128', name: 'Neymar Jr Prime', pos: 'EI', base: 128, rank: 6, tier: 'prime', meta: 'Brasil · 2015 · Triplete' },
+      { id: 'cr7128', name: 'Cristiano Ronaldo Prime', pos: 'DC', base: 128, rank: 6, tier: 'prime', meta: 'Portugal · 2014 · Mr. Champions' },
+      { id: 'messi128', name: 'Lionel Messi Prime', pos: 'ED', base: 128, rank: 6, tier: 'prime', meta: 'Argentina · 2012 · 91 Goles' },
+      { id: 'ronaldinho128', name: 'Ronaldinho', pos: 'EI', base: 128, rank: 6, tier: 'icon', meta: 'Brasil · Sonrisa Eterna' },
+      { id: 'zidane128', name: 'Zinedine Zidane Prime', pos: 'MCO', base: 128, rank: 6, tier: 'prime', meta: 'Francia · 2002 · La Novena' },
+      { id: 'pele128', name: 'Pelé', pos: 'DC', base: 128, rank: 6, tier: 'icon', meta: 'Brasil · O Rei · Tricampeón' },
+      { id: 'enzo127', name: 'Enzo Fernández', pos: 'MC', base: 127, rank: 6, tier: 'base127', meta: 'Argentina · Director de Juego' },
+      { id: 'nesta127', name: 'Alessandro Nesta', pos: 'DFC', base: 127, rank: 6, tier: 'base127', meta: 'Italia · Muralla Rossonera' },
+      { id: 'maldini128', name: 'Paolo Maldini Prime', pos: 'DFC', base: 128, rank: 6, tier: 'prime', meta: 'Italia · 2003 · Il Capitano' },
+      { id: 'hakimi127', name: 'Achraf Hakimi', pos: 'LD', base: 127, rank: 6, tier: 'base127', meta: 'Marruecos · Carrilero Total' },
+      { id: 'neuer128', name: 'Manuel Neuer', pos: 'POR', base: 128, rank: 6, tier: 'icon', meta: 'Alemania · Muro Bávaro' }
+    ]
+  };
+
+  let state = loadFromLocal();
+
+  const uclPlayersCatalog = [
+    { id: 'ucl_vini', name: 'Vinícius Jr UCL', pos: 'EI', base: 127, rank: 6, tier: 'ucl-card', meta: 'Real Madrid · Rey de Finales', cost: 600 },
+    { id: 'ucl_bellingham', name: 'Jude Bellingham UCL', pos: 'MCO', base: 126, rank: 6, tier: 'ucl-card', meta: 'Inglaterra · Noche Europea', cost: 500 },
+    { id: 'ucl_haaland', name: 'Erling Haaland UCL', pos: 'DC', base: 126, rank: 6, tier: 'ucl-card', meta: 'Noruega · Androide del Gol', cost: 500 },
+    { id: 'ucl_yamal', name: 'Lamine Yamal UCL', pos: 'ED', base: 124, rank: 6, tier: 'ucl-card', meta: 'FC Barcelona · Joya Europea', cost: 400 },
+    { id: 'ucl_pedri', name: 'Pedri González UCL', pos: 'MC', base: 122, rank: 6, tier: 'ucl-card', meta: 'España · Magia en el Medio', cost: 320 },
+    { id: 'ucl_valverde', name: 'Fede Valverde UCL', pos: 'MC', base: 121, rank: 6, tier: 'ucl-card', meta: 'Uruguay · Halcón Nocturno', cost: 280 },
+    { id: 'ucl_bastoni', name: 'Alessandro Bastoni UCL', pos: 'DFC', base: 119, rank: 6, tier: 'ucl-card', meta: 'Inter · Zaguero Zurdo', cost: 220 },
+    { id: 'ucl_kounde', name: 'Jules Koundé UCL', pos: 'LD', base: 116, rank: 6, tier: 'ucl-card', meta: 'Francia · Cerrojo Lateral', cost: 160 }
+  ];
+
+  const primeCatalog = [
+    { id: 'neymar128', name: 'Neymar Jr Prime', pos: 'EI', base: 128, rank: 6, tier: 'prime', meta: 'Brasil · 2015 · Triplete', cost: 8000 },
+    { id: 'cr7128', name: 'Cristiano Ronaldo Prime', pos: 'DC', base: 128, rank: 6, tier: 'prime', meta: 'Portugal · 2014 · Mr. Champions', cost: 9000 },
+    { id: 'messi128', name: 'Lionel Messi Prime', pos: 'ED', base: 128, rank: 6, tier: 'prime', meta: 'Argentina · 2012 · 91 Goles', cost: 9000 },
+    { id: 'zidane128', name: 'Zinedine Zidane Prime', pos: 'MCO', base: 128, rank: 6, tier: 'prime', meta: 'Francia · 2002 · La Novena', cost: 8500 },
+    { id: 'maldini128', name: 'Paolo Maldini Prime', pos: 'DFC', base: 128, rank: 6, tier: 'prime', meta: 'Italia · 2003 · Il Capitano', cost: 8500 },
+    { id: 'r9128', name: 'Ronaldo Nazário Prime', pos: 'DC', base: 128, rank: 6, tier: 'prime', meta: 'Brasil · 2002 · El Fenómeno', cost: 9500 }
+  ];
+
+  const uclMatches = [
+    { id: 'm1', title: 'Fase de Liga · FC Barcelona vs Bayern', rewardPts: 300, rewardFcp: 35000 },
+    { id: 'm2', title: 'Octavos · Real Madrid vs Liverpool', rewardPts: 400, rewardFcp: 50000 },
+    { id: 'm3', title: 'Cuartos · Inter vs Manchester City', rewardPts: 500, rewardFcp: 70000 },
+    { id: 'm4', title: 'Semifinal · Noche de Remontada', rewardPts: 650, rewardFcp: 95000 }
+  ];
+
+  const uclRiddles = [
+    {
+      id: 'r1',
+      q: '¿Qué jugador es el máximo goleador histórico de la UEFA Champions League?',
+      options: ['Cristiano Ronaldo', 'Thierry Henry', 'Zlatan Ibrahimović'],
+      answer: 'Cristiano Ronaldo'
+    },
+    {
+      id: 'r2',
+      q: '¿Qué club tiene más títulos de la Champions League en la historia?',
+      options: ['AC Milan', 'Real Madrid', 'FC Bayern'],
+      answer: 'Real Madrid'
+    },
+    {
+      id: 'r3',
+      q: '¿En qué año ganó el FC Barcelona su quinto trofeo de Champions en Berlín?',
+      options: ['2011', '2015', '2019'],
+      answer: '2015'
+    }
+  ];
+
+  /* 4 Best Players of This Champions + 5th GOAT of Champions (128 GRL, high price, locked until final) */
+  const championsTop4 = [
+    { name: 'Lamine Yamal UCL', pos: 'ED', base: 128, meta: 'Figura de la Champions 26/27', price: '25,000 Pts UCL' },
+    { name: 'Kylian Mbappé UCL', pos: 'DC', base: 128, meta: 'Figura de la Champions 26/27', price: '28,000 Pts UCL' },
+    { name: 'Erling Haaland UCL', pos: 'DC', base: 128, meta: 'Figura de la Champions 26/27', price: '26,000 Pts UCL' },
+    { name: 'Jude Bellingham UCL', pos: 'MCO', base: 128, meta: 'Figura de la Champions 26/27', price: '25,000 Pts UCL' }
+  ];
+
+  const championGoat = {
+    name: 'Cristiano Ronaldo · Mr. Champions',
+    pos: 'DC',
+    base: 128,
+    meta: 'Máximo Goleador Histórico · 5 Orejonas',
+    price: '50,000 Pts UCL'
+  };
+
+  function loadFromLocal() {
+    try {
+      const raw = localStorage.getItem('fc_santos_mobile_27_v3');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, defaultState, parsed);
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+
+  function persist() {
+    try { localStorage.setItem('fc_santos_mobile_27_v3', JSON.stringify(state)); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+
+  function calcTeamGrl() {
+    if (!state.squad.length) return 134;
+    const sum = state.squad.reduce((acc, p) => acc + (p.base + (p.rank || 0)), 0);
+    return Math.round(sum / state.squad.length);
+  }
+
+  function updateHud() {
+    const grl = calcTeamGrl();
+    document.getElementById('hud-grl').textContent = `GRL EQUIPO: ${grl}`;
+    document.getElementById('squad-grl-title').textContent = `GRL ${grl}`;
+    document.getElementById('val-fcp').textContent = fmt(state.fcp);
+    document.getElementById('val-gems').textContent = fmt(state.gems);
+    document.getElementById('val-tokens').textContent = fmt(state.tokens);
+    document.getElementById('val-gold').textContent = fmt(state.gold);
+    document.getElementById('val-crowns').textContent = fmt(state.crowns);
+    document.getElementById('val-ucl').textContent = fmt(state.uclPts);
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function switchUclSub(sub, btn) {
+    document.querySelectorAll('.ucl-subpanel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.ucl-subbtn').forEach(b => b.classList.remove('active'));
+    document.getElementById('ucl-sub-' + sub).style.display = 'block';
+    if (btn) btn.classList.add('active');
+  }
+
+  function renderSquad() {
+    const grid = document.getElementById('squad-grid');
+    grid.innerHTML = state.squad.map((p, idx) => {
+      const ovr = p.base + (p.rank || 0);
+      const iconSym = p.tier === 'prime' ? '👑' : (p.tier === 'icon' ? '⚡' : (p.tier === 'ucl-card' ? '★' : '⚽'));
+      return `
+        <div class="p-card ${p.tier}">
+          <div class="p-top">
+            <span class="p-ovr">${ovr}</span>
+            <span class="p-pos">${p.pos}</span>
+          </div>
+          <div class="p-emblem">${iconSym}</div>
+          <div>
+            <div class="p-name">${p.name}</div>
+            <div class="p-meta">${p.meta}</div>
+          </div>
+          <div class="p-rank">R${p.rank} · Base ${p.base}</div>
+          <button class="p-btn" onclick="boostPlayer(${idx})">Subir Rango (+1)</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function boostPlayer(idx) {
+    const p = state.squad[idx];
+    if (!p) return;
+    if (p.rank >= 6) {
+      showToast(`${p.name} ya está al máximo en R6`);
+      return;
+    }
+    p.rank += 1;
+    persist();
+    updateHud();
+    renderSquad();
+    showToast(`⬆️ ${p.name} subió a R${p.rank}`);
+  }
+
+  function upgradeAllR6() {
+    state.squad.forEach(p => p.rank = 6);
+    persist();
+    updateHud();
+    renderSquad();
+    showToast('⬆️ ¡Los 11 titulares subieron a R6!');
+  }
+
+  function autoOptimize() {
+    state.squad.sort((a, b) => (b.base + b.rank) - (a.base + a.rank));
+    persist();
+    renderSquad();
+    showToast('✨ Plantilla 4-3-3 auto-optimizada');
+  }
+
+  function renderUclMatches() {
+    const box = document.getElementById('ucl-matches-list');
+    box.innerHTML = uclMatches.map(m => `
+      <div class="ucl-match-row">
+        <div>
+          <div style="font-size:13px;font-weight:800;color:#fff;">${m.title}</div>
+          <div style="font-size:11px;color:#93c5fd;">Recompensa: +${m.rewardPts} Pts UCL · +${fmt(m.rewardFcp)} FCP</div>
+        </div>
+        <button class="btn btn-blue" style="border:1px solid #fff;" onclick="playUclMatch('${m.id}')">Jugar</button>
+      </div>
+    `).join('');
+  }
+
+  function playUclMatch(id) {
+    const m = uclMatches.find(x => x.id === id);
+    if (!m) return;
+    const g1 = Math.floor(Math.random() * 3) + 2;
+    const g2 = Math.floor(Math.random() * 2);
+    state.uclPts += m.rewardPts;
+    state.fcp += m.rewardFcp;
+    persist();
+    updateHud();
+    showToast(`🏆 Victoria ${g1}-${g2}! +${m.rewardPts} Pts UCL y +${fmt(m.rewardFcp)} FCP`);
+  }
+
+  function shootPenalty(zone) {
+    const saved = Math.random() < 0.25;
+    const st = document.getElementById('pen-status');
+    if (saved) {
+      st.textContent = `🧤 ¡El portero atajó tu tiro a ${zone}! Intenta otra esquina.`;
+      st.style.color = '#fda4af';
+    } else {
+      state.uclPts += 250;
+      state.fcp += 15000;
+      persist();
+      updateHud();
+      st.textContent = `⚽ ¡GOLAZO en ${zone}! +250 Pts UCL y +15,000 FCP`;
+      st.style.color = '#6ee7b7';
+    }
+  }
+
+  function renderUclRiddles() {
+    const box = document.getElementById('ucl-riddles-list');
+    box.innerHTML = uclRiddles.map(r => {
+      const solved = state.riddlesSolved.includes(r.id);
+      return `
+        <div class="ucl-match-row" style="flex-direction:column;align-items:flex-start;">
+          <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:6px;">${r.q}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${r.options.map(opt => `
+              <button class="btn ${solved && opt === r.answer ? 'btn-emerald' : 'btn-dark'}"
+                onclick="answerRiddle('${r.id}', '${opt}')">${opt}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function answerRiddle(id, chosen) {
+    const r = uclRiddles.find(x => x.id === id);
+    if (!r) return;
+    if (state.riddlesSolved.includes(id)) {
+      showToast('✅ Ya completaste este acertijo');
+      return;
+    }
+    if (chosen === r.answer) {
+      state.riddlesSolved.push(id);
+      state.uclPts += 400;
+      state.gems += 300;
+      persist();
+      updateHud();
+      renderUclRiddles();
+      showToast('🧩 ¡Acertijo correcto! +400 Pts UCL y +300 Joyas');
+    } else {
+      showToast('❌ Respuesta incorrecta, intenta de nuevo');
+    }
+  }
+
+  function renderUclPlayers() {
+    const grid = document.getElementById('ucl-players-grid');
+    grid.innerHTML = uclPlayersCatalog.map(p => {
+      const ovr = p.base + p.rank;
+      return `
+        <div class="p-card ucl-card">
+          <div class="p-top">
+            <span class="p-ovr">${ovr}</span>
+            <span class="p-pos">${p.pos}</span>
+          </div>
+          <div class="p-emblem">★</div>
+          <div>
+            <div class="p-name">${p.name}</div>
+            <div class="p-meta">${p.meta}</div>
+          </div>
+          <div class="p-rank">R6 · Base ${p.base}</div>
+          <button class="p-btn" onclick="signUclPlayer('${p.id}')">Fichar (${p.cost} Pts UCL)</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function signUclPlayer(id) {
+    const p = uclPlayersCatalog.find(x => x.id === id);
+    if (!p) return;
+    if (state.uclPts < p.cost) {
+      showToast(`Necesitas ${p.cost} Pts UCL`);
+      return;
+    }
+    state.uclPts -= p.cost;
+    const idx = state.squad.findIndex(x => x.pos === p.pos);
+    const cardCopy = { id: p.id, name: p.name, pos: p.pos, base: p.base, rank: 6, tier: 'ucl-card', meta: p.meta };
+    if (idx >= 0) state.squad[idx] = cardCopy;
+    else state.squad[0] = cardCopy;
+    persist();
+    updateHud();
+    renderSquad();
+    showToast(`★ ¡${p.name} fichado y enviado a Mi Equipo!`);
+  }
+
+  function renderPrimeCatalog() {
+    const grid = document.getElementById('prime-grid');
+    grid.innerHTML = primeCatalog.map(p => `
+      <div class="p-card prime">
+        <div class="p-top"><span class="p-ovr">134</span><span class="p-pos">${p.pos}</span></div>
+        <div class="p-emblem">👑</div>
+        <div>
+          <div class="p-name">${p.name}</div>
+          <div class="p-meta">${p.meta}</div>
+        </div>
+        <div class="p-rank">R6 · Base 128</div>
+        <button class="p-btn" onclick="signPrime('${p.id}')">Fichar (${fmt(p.cost)} Fichas)</button>
+      </div>
+    `).join('');
+  }
+
+  function signPrime(id) {
+    const p = primeCatalog.find(x => x.id === id);
+    if (!p) return;
+    if (state.tokens < p.cost) {
+      showToast(`Necesitas ${fmt(p.cost)} Fichas`);
+      return;
+    }
+    state.tokens -= p.cost;
+    const idx = state.squad.findIndex(x => x.pos === p.pos);
+    const cardCopy = { id: p.id, name: p.name, pos: p.pos, base: 128, rank: 6, tier: 'prime', meta: p.meta };
+    if (idx >= 0) state.squad[idx] = cardCopy;
+    persist();
+    updateHud();
+    renderSquad();
+    showToast(`👑 ¡${p.name} fichado!`);
+  }
+
+  /* CAMPEONES RENDER (LOCKED UNTIL REAL UCL FINAL ON JUNE 5, 2027) */
+  function renderChampionsVault() {
+    const unlocked = Date.now() >= UCL_FINAL_TIMESTAMP;
+    const top4Grid = document.getElementById('champ-top4-grid');
+    const goatSlot = document.getElementById('champ-goat-slot');
+
+    top4Grid.innerHTML = championsTop4.map((c, i) => {
+      if (!unlocked) {
+        return `
+          <div class="champ-card-blue">
+            <div class="p-top">
+              <span class="p-ovr">128</span>
+              <span class="p-pos" style="background:#fff;color:#071330;">UCL</span>
+            </div>
+            <div class="ucl-bg-trophy">🏆</div>
+            <div class="mystery-silhouette">?</div>
+            <div>
+              <div class="p-name" style="color:#93c5fd;">Campeón Misterioso #${i + 1}</div>
+              <div class="p-meta">Se revela al acabar la Champions</div>
+            </div>
+            <div class="price-tag">🔒 ${c.price}</div>
+            <button class="btn btn-disabled" style="width:100%;justify-content:center;" onclick="showToast('🔒 Se desbloquea cuando termine la final de la Champions League')">Bloqueado</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="champ-card-blue">
+          <div class="p-top">
+            <span class="p-ovr">128</span>
+            <span class="p-pos" style="background:#fff;color:#071330;">${c.pos}</span>
+          </div>
+          <div class="ucl-bg-trophy">🏆</div>
+          <div>
+            <div class="p-name">${c.name}</div>
+            <div class="p-meta">${c.meta}</div>
+          </div>
+          <div class="price-tag">💎 ${c.price}</div>
+          <button class="btn btn-disabled" style="width:100%;justify-content:center;" onclick="showToast('⏳ Compra aún no habilitada')">No disponible aún</button>
+        </div>
+      `;
+    }).join('');
+
+    if (!unlocked) {
+      goatSlot.innerHTML = `
+        <div class="champ-card-goat">
+          <div class="p-top">
+            <span class="p-ovr" style="color:#071330;">128</span>
+            <span class="p-pos" style="background:#071330;color:#fde047;border-color:#fde047;">GOAT UCL</span>
+          </div>
+          <div class="dual-trophies">🏆 <span>★</span> 🏆</div>
+          <div class="mystery-silhouette" style="border-color:#fde047;color:#fde047;">?</div>
+          <div>
+            <div class="p-name" style="font-size:15px;">El mejor jugador de la champions</div>
+            <div class="p-meta" style="color:#fef9c3;">Edición Dorada &amp; Azul · Doble Copa</div>
+          </div>
+          <div class="price-tag">🔒 ${championGoat.price}</div>
+          <button class="btn btn-disabled" style="width:100%;justify-content:center;" onclick="showToast('🔒 Disponible cuando acabe la Champions League')">Aún no se puede comprar</button>
+        </div>
+      `;
+    } else {
+      goatSlot.innerHTML = `
+        <div class="champ-card-goat">
+          <div class="p-top">
+            <span class="p-ovr" style="color:#071330;">128</span>
+            <span class="p-pos" style="background:#071330;color:#fde047;border-color:#fde047;">${championGoat.pos}</span>
+          </div>
+          <div class="dual-trophies">🏆 <span>★</span> 🏆</div>
+          <div>
+            <div class="p-name" style="font-size:15px;">${championGoat.name}</div>
+            <div class="p-meta" style="color:#fef9c3;">${championGoat.meta}</div>
+          </div>
+          <div class="price-tag">👑 ${championGoat.price}</div>
+          <button class="btn btn-disabled" style="width:100%;justify-content:center;" onclick="showToast('⏳ Compra aún no habilitada')">Aún no se puede comprar</button>
+        </div>
+      `;
+    }
+  }
+
+  function tickChampionsCountdown() {
+    const diff = UCL_FINAL_TIMESTAMP - Date.now();
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      document.getElementById('cd-note').textContent = '¡La Champions League ha terminado! Cartas reveladas.';
+      renderChampionsVault();
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+
+  function buyPack(type) {
+    if (type === 'ucl') {
+      if (state.gems < 1500) return showToast('Necesitas 1,500 Joyas');
+      state.gems -= 1500;
+      state.uclPts += 800;
+      state.tokens += 5000;
+      showToast('★ ¡Sobre UCL abierto! +800 Pts UCL y +5,000 Fichas');
+    } else if (type === 'galactico') {
+      if (state.gems < 2500) return showToast('Necesitas 2,500 Joyas');
+      state.gems -= 2500;
+      state.fcp += 500000;
+      state.crowns += 2;
+      showToast('👑 ¡Cofre Galáctico abierto! +500,000 FCP y +2 Coronas');
+    } else {
+      state.fcp += 100000;
+      state.gems += 500;
+      showToast('🎁 ¡Bono reclamado! +100,000 FCP y +500 Joyas');
+    }
+    persist();
+    updateHud();
+  }
+
+  function claimVip() {
+    state.fcp += 250000;
+    state.gems += 1000;
+    state.uclPts += 500;
+    persist();
+    updateHud();
+    showToast('👑 ¡Recompensa VIP reclamada!');
+  }
+
+  /* Save / Load */
+  function openSaveModal() {
+    document.getElementById('save-code-box').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    document.getElementById('save-modal').classList.add('open');
+  }
+  function closeSaveModal() {
+    document.getElementById('save-modal').classList.remove('open');
+  }
+  function exportSave() {
+    const box = document.getElementById('save-code-box');
+    box.select();
+    try { navigator.clipboard.writeText(box.value); } catch (e) {}
+    showToast('📋 Código de guardado copiado');
+  }
+  function importSave() {
+    try {
+      const raw = document.getElementById('save-code-box').value.trim();
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      state = Object.assign({}, defaultState, parsed);
+      persist();
+      initAll();
+      closeSaveModal();
+      showToast('✅ Progreso cargado correctamente');
+    } catch (e) {
+      showToast('❌ Código inválido');
+    }
+  }
+  function resetSave() {
+    state = JSON.parse(JSON.stringify(defaultState));
+    persist();
+    initAll();
+    closeSaveModal();
+    showToast('🔄 Partida restaurada');
+  }
+
+  /* Live Player Counter */
+  async function syncLivePlayers() {
+    const el = document.getElementById('hud-live');
+    try {
+      const res = await fetch('https://api.counterapi.dev/v1/fcsantosmobile27/players/up');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.count === 'number') {
+          el.textContent = `🟢 ${Math.max(27, data.count)} Jugadores`;
+          return;
+        }
+      }
+    } catch (e) {}
+    el.textContent = '🟢 27 Jugadores';
+  }
+
+  /* Web Audio Synth Music */
+  let audioCtx = null, musicTimer = null, musicOn = false;
+  function toggleMusic() {
+    const btn = document.getElementById('btn-music');
+    if (musicOn) {
+      musicOn = false;
+      clearInterval(musicTimer);
+      btn.textContent = '🎵 Música: OFF';
+      return;
+    }
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+      let step = 0;
+      musicOn = true;
+      btn.textContent = '🎵 Música: ON';
+      musicTimer = setInterval(() => {
+        if (!musicOn) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = notes[step % notes.length];
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.45);
+        step++;
+      }, 520);
+    } catch (e) {}
+  }
+
+  function initAll() {
+    updateHud();
+    renderSquad();
+    renderUclMatches();
+    renderUclRiddles();
+    renderUclPlayers();
+    renderPrimeCatalog();
+    renderChampionsVault();
+    tickChampionsCountdown();
+  }
+
+  initAll();
+  syncLivePlayers();
+  setInterval(tickChampionsCountdown, 1000);
+</script>
+</body>
+</html>
